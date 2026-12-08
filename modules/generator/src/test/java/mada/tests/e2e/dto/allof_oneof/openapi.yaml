@@ -22,20 +22,13 @@ components:
     Sikkerhed:
       type: object
       allOf:
-        - $ref: '#/components/schemas/Facilitet'
+#        - $ref: '#/components/schemas/Facilitet'
         - type: object
           properties:
-            tinglyst:
-              type: boolean
             direktePant:
               type: object
               oneOf:
                 - $ref: '#/components/schemas/SikkerhedKeys'
-    Facilitet:
-      type: object
-      properties:
-        id:
-          type: string
     SikkerhedKeys:
       type: object
       properties:
