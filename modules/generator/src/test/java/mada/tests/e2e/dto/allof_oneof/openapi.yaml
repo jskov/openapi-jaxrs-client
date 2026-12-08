@@ -1,0 +1,55 @@
+---
+openapi: 3.0.3
+info:
+  title: jboss-helloworld
+  version: "1.0"
+servers:
+- url: /jboss-helloworld
+paths:
+  /services/tests:
+    get:
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Sikkerhed'
+components:
+  schemas:
+    Sikkerhed:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/Facilitet'
+        - type: object
+          properties:
+            direktePant:
+              oneOf:
+                - $ref: '#/components/schemas/SikkerhedKeys'
+                - $ref: '#/components/schemas/Sikring'
+            aktiver:
+              uniqueItems: true
+              type: array
+              items:
+                oneOf:
+                  - $ref: '#/components/schemas/Facilitet'
+                  - $ref: '#/components/schemas/Sikring'
+    Facilitet:
+      type: object
+      properties:
+        id:
+          type: string
+    SikkerhedKeys:
+      type: object
+      properties:
+        regNr:
+          type: integer
+          format: int32
+    Sikring:
+      type: object
+      properties:
+        refNr:
+          type: integer
+          format: int32

@@ -50,8 +50,8 @@ class TestIterator {
 
         // Replace with partial test name (or empty to run all tests)
         // Handy when working on a single test
-        String testNameContains = "record/builders_all";
-//        String testNameContains = "params/body/";
+//        String testNameContains = "manual";
+        String testNameContains = "allof_oneof";
 //        String testNameContains = "additional_properties";
 //        String testNameContains = "e2e/specs/v3_0";
 //        String testNameContains = "e2e/specs/v3_1/all";

@@ -494,7 +494,8 @@ public final class TypeConverter {
     }
 
     private ParserTypeRef createCombinedDto(RefInfo ri, List<ParserTypeRef> oneOfRefs) {
-        String syntheticSchemaName = ri.parentDtoName() + "-" + ri.propertyName();
+        String parentName = getNonsyntheticParentName(ri);
+        String syntheticSchemaName = parentName + "-" + ri.propertyName();
         String dtoName = naming.convertTypeName(syntheticSchemaName);
         String mpName = naming.convertMpSchemaName(syntheticSchemaName);
         TypeName tn = typeNames.of(dtoName);
@@ -512,6 +513,24 @@ public final class TypeConverter {
         parserTypes.addDto(dto);
 
         return parserRefs.of(dto, ri.validation);
+    }
+
+    /**
+     * Get non-synthetic parent DTO name.
+     *
+     * The parent name may be synthetic. If so, strip that out instead of
+     * doubling (in depth) synthetic names.
+     *
+     * @param ri the reference info
+     * @return the non-synthetic parent DTO name
+     */
+    private String getNonsyntheticParentName(RefInfo ri) {
+        String parentName = Objects.toString(ri.parentDtoName());
+        int markerIdx = parentName.lastIndexOf(Naming.PARSER_INTERNAL_PROPERTIES_NAME_MARKER);
+        if (markerIdx >= 0) {
+            parentName = parentName.substring(markerIdx + Naming.PARSER_INTERNAL_PROPERTIES_NAME_MARKER.length());
+        }
+        return parentName;
     }
 
     @Nullable private ParserTypeRef createNumberRef(RefInfo ri) {
