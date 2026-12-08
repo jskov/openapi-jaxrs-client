@@ -494,7 +494,14 @@ public final class TypeConverter {
     }
 
     private ParserTypeRef createCombinedDto(RefInfo ri, List<ParserTypeRef> oneOfRefs) {
-        String syntheticSchemaName = ri.parentDtoName() + "-" + ri.propertyName();
+        // The parent may be the internal placeholder DTO of an allOf. The combined DTO must
+        // not inherit the internal name, as internal DTOs are dropped from the model.
+        String parentName = Objects.toString(ri.parentDtoName());
+        int markerIdx = parentName.lastIndexOf(Naming.PARSER_INTERNAL_PROPERTIES_NAME_MARKER);
+        if (markerIdx >= 0) {
+            parentName = parentName.substring(markerIdx + Naming.PARSER_INTERNAL_PROPERTIES_NAME_MARKER.length());
+        }
+        String syntheticSchemaName = parentName + "-" + ri.propertyName();
         String dtoName = naming.convertTypeName(syntheticSchemaName);
         String mpName = naming.convertMpSchemaName(syntheticSchemaName);
         TypeName tn = typeNames.of(dtoName);
