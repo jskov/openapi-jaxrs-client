@@ -29,6 +29,13 @@ components:
               oneOf:
                 - $ref: '#/components/schemas/SikkerhedKeys'
                 - $ref: '#/components/schemas/Sikring'
+            aktiver:
+              uniqueItems: true
+              type: array
+              items:
+                oneOf:
+                  - $ref: '#/components/schemas/Facilitet'
+                  - $ref: '#/components/schemas/Sikring'
     Facilitet:
       type: object
       properties:
