@@ -22,16 +22,27 @@ components:
     Sikkerhed:
       type: object
       allOf:
-#        - $ref: '#/components/schemas/Facilitet'
+        - $ref: '#/components/schemas/Facilitet'
         - type: object
           properties:
             direktePant:
-              type: object
               oneOf:
                 - $ref: '#/components/schemas/SikkerhedKeys'
+                - $ref: '#/components/schemas/Sikring'
+    Facilitet:
+      type: object
+      properties:
+        id:
+          type: string
     SikkerhedKeys:
       type: object
       properties:
         regNr:
+          type: integer
+          format: int32
+    Sikring:
+      type: object
+      properties:
+        refNr:
           type: integer
           format: int32

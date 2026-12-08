@@ -14,7 +14,7 @@ import javax.validation.Valid;
  * Sikkerhed
  */
 @javax.annotation.processing.Generated(value = "dk.mada.jaxrs.Generator")
-public class Sikkerhed {
+public class Sikkerhed extends Facilitet {
   public static final String JSON_PROPERTY_DIREKTE_PANT = "direktePant";
   @JsonbProperty(JSON_PROPERTY_DIREKTE_PANT)
   private SikkerhedDirektePant direktePant;
@@ -46,18 +46,20 @@ public class Sikkerhed {
       return false;
     }
     Sikkerhed other = (Sikkerhed) o;
-    return Objects.equals(this.direktePant, other.direktePant);
+    return Objects.equals(this.direktePant, other.direktePant) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(direktePant);
+    return Objects.hash(direktePant, super.hashCode());
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Sikkerhed {");
+    sb.append("\n    ").append(toIndentedString(super.toString()));
     sb.append("\n    direktePant: ").append(toIndentedString(direktePant));
     sb.append("\n}");
     return sb.toString();
