@@ -169,7 +169,7 @@ public {{madaDto.classModifiers}}class {{classname}}{{#parent}} extends {{{.}}}{
   @JsonIgnore
   {{/jackson}}
   {{>nullablePrefix}}public BigDecimal {{madaProp.getter}}() {
-    return {{name}} == null ? null : new BigDecimal({{name}});
+    return {{name}} == null ? null : BigDecimal.valueOf({{name}});
   }
   {{/madaProp.isUseBigDecimalForDouble}}
   {{#madaProp.isUseEmptyCollections}}

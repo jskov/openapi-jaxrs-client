@@ -118,7 +118,7 @@ public class ValidationDto {
 
   @JsonIgnore
   public BigDecimal getaBigDouble() {
-    return aBigDouble == null ? null : new BigDecimal(aBigDouble);
+    return aBigDouble == null ? null : BigDecimal.valueOf(aBigDouble);
   }
 
   public void setaBigDoubleDouble(Double aBigDouble) {

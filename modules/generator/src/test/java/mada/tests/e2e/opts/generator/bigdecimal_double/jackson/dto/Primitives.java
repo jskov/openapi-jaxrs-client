@@ -102,7 +102,7 @@ public class Primitives {
 
   @JsonIgnore
   public BigDecimal getaDouble() {
-    return aDouble == null ? null : new BigDecimal(aDouble);
+    return aDouble == null ? null : BigDecimal.valueOf(aDouble);
   }
 
   public void setaDoubleDouble(Double aDouble) {
