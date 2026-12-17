@@ -19,6 +19,7 @@ import org.jspecify.annotations.Nullable;
  * @param _maximum   optional validation maximum
  * @param _exclusiveMaximum optional validation exclusive-maximum
  * @param _pattern   optional validation pattern
+ * @param _email     optional validation flag for email
  */
 public record Validation(
         boolean required,
@@ -32,14 +33,15 @@ public record Validation(
         @Nullable Boolean _exclusiveMinimum,
         @Nullable BigDecimal _maximum,
         @Nullable Boolean _exclusiveMaximum,
-        @Nullable String _pattern) {
+        @Nullable String _pattern,
+        @Nullable Boolean _email) {
 
     /** Validation with no requirements to the type. */
     private static final Validation EMPTY_VALIDATION =
-            new Validation(false, false, null, null, null, null, null, null, null, null, null, null);
+            new Validation(false, false, null, null, null, null, null, null, null, null, null, null, null);
     /** Validation where type is required. */
     private static final Validation REQUIRED_VALIDATION =
-            new Validation(true, false, null, null, null, null, null, null, null, null, null, null);
+            new Validation(true, false, null, null, null, null, null, null, null, null, null, null, null);
 
     /** {@return an empty validation} */
     public static Validation empty() {
