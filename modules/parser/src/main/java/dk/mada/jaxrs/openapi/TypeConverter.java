@@ -14,6 +14,7 @@ import dk.mada.jaxrs.model.types.TypeArray;
 import dk.mada.jaxrs.model.types.TypeByteArray;
 import dk.mada.jaxrs.model.types.TypeContainer;
 import dk.mada.jaxrs.model.types.TypeDate;
+import dk.mada.jaxrs.model.types.TypeEmail;
 import dk.mada.jaxrs.model.types.TypeEnum;
 import dk.mada.jaxrs.model.types.TypeInterface;
 import dk.mada.jaxrs.model.types.TypeLocalTime;
@@ -28,6 +29,7 @@ import dk.mada.jaxrs.model.types.TypeValidation;
 import dk.mada.jaxrs.openapi.Parser.LeakedGeneratorOpts;
 import io.swagger.v3.oas.models.media.ComposedSchema;
 import io.swagger.v3.oas.models.media.Discriminator;
+import io.swagger.v3.oas.models.media.EmailSchema;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.media.UUIDSchema;
 import java.util.ArrayList;
@@ -222,6 +224,7 @@ public final class TypeConverter {
                         this::createDateTimeRef,
                         this::createDateRef,
                         this::createTimeRef,
+                        this::createEmail,
                         this::createUUIDRef,
                         this::createStringRef,
                         this::createSupplementalValidation,
@@ -561,6 +564,14 @@ public final class TypeConverter {
         if (ri.schemaParser().isTime()) {
             logger.trace(" - createTimeRef");
             return parserRefs.of(TypeLocalTime.get(), ri.validation);
+        }
+        return null;
+    }
+
+    @Nullable private ParserTypeRef createEmail(RefInfo ri) {
+        if (ri.schema instanceof EmailSchema) {
+            logger.trace(" - createEmail");
+            return parserRefs.of(TypeEmail.get(), ri.validation);
         }
         return null;
     }

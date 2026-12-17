@@ -11,6 +11,8 @@ public enum ValidationApi implements TypedImport {
     DECIMAL_MAX("javax.validation.constraints.DecimalMax"),
     /** Min. */
     DECIMAL_MIN("javax.validation.constraints.DecimalMin"),
+    /** Email. */
+    EMAIL("javax.validation.constraints.Email"),
     /** Max. */
     MAX("javax.validation.constraints.Max"),
     /** Min. */

@@ -76,6 +76,7 @@ public class ValidationGenerator {
         State state = new State(imports, type, validation);
         state = StandardTransformers.transformNullable(state);
         state = StandardTransformers.transformValid(state);
+        state = StandardTransformers.transformEmail(state);
 
         for (var transformer : activeTransformers) {
             if (state.isCompleted()) {

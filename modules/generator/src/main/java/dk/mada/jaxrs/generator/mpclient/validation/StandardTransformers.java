@@ -183,4 +183,21 @@ public final class StandardTransformers {
         }
         return state;
     }
+
+    /**
+     * Transforms @Email annotation.
+     *
+     * This transformer does not clear the source state, so should
+     * not be rerun.
+     *
+     * @param state the previous state
+     * @return the updated state
+     */
+    public static State transformEmail(State state) {
+        if (state.isEmail) {
+            state.addValidation("@Email ");
+            state.addImport(ValidationApi.EMAIL);
+        }
+        return state;
+    }
 }

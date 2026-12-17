@@ -1,6 +1,7 @@
 package dk.mada.jaxrs.openapi;
 
 import dk.mada.jaxrs.model.Validation;
+import io.swagger.v3.oas.models.media.EmailSchema;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -51,7 +52,8 @@ public final class Validations {
                 sp.schema().getExclusiveMinimum(),
                 sp.schema().getMaximum(),
                 sp.schema().getExclusiveMaximum(),
-                sp.schema().getPattern());
+                sp.schema().getPattern(),
+                sp.schema() instanceof EmailSchema);
 
         return getInstance(candidate);
     }
@@ -74,7 +76,8 @@ public final class Validations {
                 v._exclusiveMinimum(),
                 v._maximum(),
                 v._exclusiveMaximum(),
-                v._pattern());
+                v._pattern(),
+                v._email());
         return getInstance(candidate);
     }
 
@@ -96,7 +99,8 @@ public final class Validations {
                 v._exclusiveMinimum(),
                 v._maximum(),
                 v._exclusiveMaximum(),
-                v._pattern());
+                v._pattern(),
+                v._email());
         return getInstance(candidate);
     }
 

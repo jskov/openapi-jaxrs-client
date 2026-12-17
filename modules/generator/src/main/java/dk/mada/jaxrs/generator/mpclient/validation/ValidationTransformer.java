@@ -38,6 +38,8 @@ interface ValidationTransformer extends Function<ValidationTransformer.State, Va
         final boolean maximumIsZero;
         /** True if minimum is zero. */
         final boolean minimumIsZero;
+        /** The type's required email state - not final, needs clearing in processing. */
+        boolean isEmail;
 
         /** The validation relevant for outer container. Changed as transformers operate on the state. */
         private String renderedForContainer = "";
@@ -117,6 +119,7 @@ interface ValidationTransformer extends Function<ValidationTransformer.State, Va
             }
             exclusiveMinimum = Boolean.TRUE.equals(validation._exclusiveMinimum());
             exclusiveMaximum = Boolean.TRUE.equals(validation._exclusiveMaximum());
+            isEmail = Boolean.TRUE.equals(validation._email());
 
             boolean tmpNumberOrInteger = type.isBigDecimal();
             if (type instanceof Primitive p) {

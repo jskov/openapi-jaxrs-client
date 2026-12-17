@@ -16,6 +16,7 @@ import javax.json.bind.annotation.JsonbProperty;
 import javax.validation.Valid;
 import javax.validation.constraints.DecimalMax;
 import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.Email;
 import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.Negative;
@@ -52,6 +53,11 @@ public class ValidationDto {
   public static final String JSON_PROPERTY_BAD_PARSING_OF_RANGE = "badParsingOfRange";
   @JsonbProperty(JSON_PROPERTY_BAD_PARSING_OF_RANGE)
   private Integer badParsingOfRange;
+
+  public static final String JSON_PROPERTY_EMAIL_ADDRESS = "emailAddress";
+  @JsonbProperty(JSON_PROPERTY_EMAIL_ADDRESS)
+  @Schema(nullable = true)
+  private String emailAddress;
 
   public static final String JSON_PROPERTY_INT_VALUE = "intValue";
   @JsonbProperty(JSON_PROPERTY_INT_VALUE)
@@ -230,6 +236,24 @@ public class ValidationDto {
 
   public void setBadParsingOfRange(Integer badParsingOfRange) {
     this.badParsingOfRange = badParsingOfRange;
+  }
+
+  public ValidationDto emailAddress(String emailAddress) {
+    this.emailAddress = emailAddress;
+    return this;
+  }
+
+  /**
+   * Get emailAddress
+   * @return emailAddress
+   **/
+  @Email
+  public String getEmailAddress() {
+    return emailAddress;
+  }
+
+  public void setEmailAddress(String emailAddress) {
+    this.emailAddress = emailAddress;
   }
 
   public ValidationDto intValue(Integer intValue) {
@@ -675,6 +699,7 @@ public class ValidationDto {
         Objects.equals(this.aBigDouble, other.aBigDouble) &&
         Objects.equals(this.aBigFloat, other.aBigFloat) &&
         Objects.equals(this.badParsingOfRange, other.badParsingOfRange) &&
+        Objects.equals(this.emailAddress, other.emailAddress) &&
         Objects.equals(this.intValue, other.intValue) &&
         Objects.equals(this.name, other.name) &&
         Objects.equals(this.negativeBigDecimal, other.negativeBigDecimal) &&
@@ -701,7 +726,7 @@ public class ValidationDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(aBigDecimal, aBigDouble, aBigFloat, badParsingOfRange, intValue, name, negativeBigDecimal, negativeInt, negativeOrZeroBigDecimal, negativeOrZeroInt, notBlankString, notEmptyArray, notEmptyDto, notEmptyString, pattern, patternDigits, positiveBigDecimal, positiveInt, positiveOrZeroBigDecimal, positiveOrZeroInt, primitivesShouldNotHaveValidate, sizedArray, sizedObject, sizedString, validObjects, veryBigLong);
+    return Objects.hash(aBigDecimal, aBigDouble, aBigFloat, badParsingOfRange, emailAddress, intValue, name, negativeBigDecimal, negativeInt, negativeOrZeroBigDecimal, negativeOrZeroInt, notBlankString, notEmptyArray, notEmptyDto, notEmptyString, pattern, patternDigits, positiveBigDecimal, positiveInt, positiveOrZeroBigDecimal, positiveOrZeroInt, primitivesShouldNotHaveValidate, sizedArray, sizedObject, sizedString, validObjects, veryBigLong);
   }
 
   @Override
@@ -712,6 +737,7 @@ public class ValidationDto {
     sb.append("\n    aBigDouble: ").append(toIndentedString(aBigDouble));
     sb.append("\n    aBigFloat: ").append(toIndentedString(aBigFloat));
     sb.append("\n    badParsingOfRange: ").append(toIndentedString(badParsingOfRange));
+    sb.append("\n    emailAddress: ").append(toIndentedString(emailAddress));
     sb.append("\n    intValue: ").append(toIndentedString(intValue));
     sb.append("\n    name: ").append(toIndentedString(name));
     sb.append("\n    negativeBigDecimal: ").append(toIndentedString(negativeBigDecimal));
